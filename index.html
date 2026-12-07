@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清大記憶散策</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful campus treasure hunt — the booklet, now alive.
+   IDEA: an old parchment treasure map you walk along, stop by stop.
+   PICTURE: the route map, dotted trail drawing itself as you scroll; pins light up.
+   COLOUR and TYPE: parchment + navy ink + one leather brown; Cactus Classical Serif titles, Noto Sans TC body.
+   LAYOUT: hero map first; then a sticky map beside alternating stop cards on wide screens, stacked on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#EFE1C2,#1C1915);--bg2:light-dark(#F7EEDA,#26211B);--ink:light-dark(#1B2A4A,#EFE2C6);--soft:light-dark(#5B4A33,#BFAE90);
+--br:light-dark(#8B5E34,#C99A62);--pill:light-dark(#F1DFBC,#3A2F22);--card:light-dark(#FFFFFF,#2A241D);--line:light-dark(#8B6B3E,#9C8460)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);font:16.5px/1.65 'Noto Sans TC',system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(ellipse at 50% 30%,var(--bg2) 0%,var(--bg) 70%) fixed,var(--bg)}
+h1,h2,h3{font-family:'Cactus Classical Serif','Noto Serif TC',serif;font-weight:700;-webkit-text-stroke:.025em currentColor;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:linear-gradient(var(--line) .6px,transparent .6px),linear-gradient(90deg,var(--line) .6px,transparent .6px);background-size:100px 90px;mask:radial-gradient(ellipse at 50% 40%,transparent 30%,#000 90%)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--br);font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;box-shadow:3px 3px 0 var(--br);background:var(--card);color:var(--ink)}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--br)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--br)}
+.btn.main{background:var(--br);color:#fff}
+:focus-visible{outline:3px solid var(--br);outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<style>
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-block;background:var(--br);color:#fff;font-size:13.5px;font-weight:700;border-radius:999px;padding:4px 14px}
+.hero h1{font-size:clamp(56px,9vw,112px);margin:18px 0 6px;letter-spacing:.02em}
+.hero h1 span{display:block;color:var(--br)}
+.lead{font-size:clamp(18px,2vw,21px);font-weight:700;margin:14px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px;background:var(--card);border-radius:999px;padding:4px 12px 4px 8px}
+.legend i{width:11px;height:11px;border-radius:50%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<span class="tag">立德計畫・校園記憶感官地圖</span>
+<h1>清大<span>記憶散策</span></h1>
+<p class="lead">每個角落都有故事，<br>每段回憶都值得被記住。</p>
+<div class="cta">
+<a class="btn main" href="#stops">開始散策 ↓</a>
+<a class="btn" href="https://www.google.com/maps/d/viewer?mid=1cRdVX-dftTp0os8chvLzRTo2fSpeROc" target="_blank" rel="noopener">打開記憶地圖 ↗</a>
+<a class="btn" href="https://open.spotify.com/playlist/3iVIIncFzw7tGz8DT2R9O7" target="_blank" rel="noopener">散策歌單 ♫</a>
+</div>
+<div class="legend" aria-label="故事有四種顏色">
+<span><i style="background:#3F51B5"></i>重生之我在清大社死</span>
+<span><i style="background:#0F9D58"></i>e 人發瘋現場</span>
+<span><i style="background:#F4B400"></i>兩個人的小宇宙</span>
+<span><i style="background:#F57C00"></i>和自己的溫柔約會</span>
+</div>
+</div>
+<div id="heroMap"></div>
+</div>
+</header>
+
+<style>
+.how{padding:0 0 clamp(36px,5vw,64px)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how li{background:var(--card);border:2px solid var(--br);border-radius:18px;box-shadow:4px 4px 0 var(--br);padding:18px 20px}
+.how b{display:flex;align-items:center;gap:10px;font-size:17px}
+.how b::before{content:attr(data-n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:14px}
+.how p{margin:6px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:700px){.how ol{grid-template-columns:1fr}}
+</style>
+<section class="how"><div class="wrap">
+<ol>
+<li class="rv"><b data-n="1">照著路線走</b><p>從台積館出發，一路往東走到成功湖，再繞回司令台。</p></li>
+<li class="rv"><b data-n="2">每站一首歌、一個小任務</b><p>按下播放聽這站的歌，再完成這站的小任務。</p></li>
+<li class="rv"><b data-n="3">讀這裡的故事</b><p>每站都藏著大家投稿的精選故事，點開就能讀。</p></li>
+</ol>
+</div></section>
+
+<style>
+.walk{padding:clamp(24px,4vw,48px) 0 clamp(48px,6vw,88px)}
+.walk .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.walk h2{font-size:clamp(34px,4.6vw,48px)}
+.sub{color:var(--soft);margin:8px 0 0}
+.side{position:sticky;top:20px;align-self:start}
+.mapcard{margin-top:18px;border:3px solid var(--br);border-radius:22px;box-shadow:5px 5px 0 var(--br);overflow:hidden;background:#FAFAF7;aspect-ratio:479/440}
+.mapcard svg{display:block;width:100%;height:100%}
+.pin{cursor:pointer}.pin circle{transition:r .35s cubic-bezier(.2,.8,.2,1),fill .35s}
+.pin.on circle.c{r:19;fill:#1B2A4A}.pin .halo{opacity:0}.pin.on .halo{opacity:.35;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{r:16;opacity:.45}to{r:34;opacity:0}}
+.now{margin-top:14px;font-weight:700;min-height:1.6em}
+.list{display:flex;flex-direction:column;gap:clamp(28px,4vw,46px);position:relative;padding-top:8px}
+.stop{position:relative;width:88%;background:var(--card);border:2px solid var(--br);border-radius:20px;box-shadow:4px 4px 0 var(--br);padding:20px 22px 18px;scroll-margin-top:40px;transition:box-shadow .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.stop:nth-child(even){align-self:flex-end}
+.stop.on{box-shadow:7px 7px 0 var(--br);transform:translate(-2px,-2px)}
+.num{position:absolute;left:-14px;top:-16px;width:42px;height:42px;border-radius:50%;background:var(--br);color:#fff;font-weight:700;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 4px var(--card);transform:rotate(-8deg)}
+.stop h3{font-size:clamp(24px,2.6vw,29px);margin:6px 0 12px 22px}
+.song{display:flex;align-items:center;gap:12px;background:var(--pill);border-radius:999px;padding:6px 16px 6px 6px}
+.play{flex:none;position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--br);color:#fff;display:grid;place-items:center;cursor:pointer;text-decoration:none;transition:transform .2s}
+.play:hover{transform:scale(1.07)}
+.play svg.ring{position:absolute;inset:-4px;width:52px;height:52px;transform:rotate(-90deg);pointer-events:none}
+.play svg.ring circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151}
+.song .t{font-size:15px;line-height:1.35}.song .t b{display:block}.song .t small{color:var(--soft);font-size:13px}
+.yt{height:0;overflow:hidden;border-radius:14px;transition:height .6s cubic-bezier(.2,.8,.2,1);margin-top:0}
+.yt.open{margin-top:12px}
+.yt iframe,.yt>div{width:100%;height:100%;border:0;display:block}
+.task{margin:14px 0 0;font-size:16px}
+.task em{font-style:normal;display:inline-block;background:var(--br);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-right:8px}
+.open-t{margin-top:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px dashed var(--br);background:transparent;color:var(--br);font:700 15px 'Noto Sans TC',sans-serif;cursor:pointer;transition:background .25s}
+.open-t:hover{background:var(--pill)}
+.open-t i{font-style:normal;display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.open-t[aria-expanded=true] i{transform:rotate(180deg)}
+.tales{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.2,.8,.2,1)}
+.tales.open{grid-template-rows:1fr}
+.tales>div{overflow:hidden}
+.tale{margin-top:14px;padding:16px 18px;border-radius:16px;background:var(--bg2);border-left:5px solid var(--c);opacity:0;transform:translateY(10px);transition:opacity .5s .15s,transform .5s .15s cubic-bezier(.2,.8,.2,1)}
+.tales.open .tale{opacity:1;transform:none}
+.tales.open .tale+.tale{transition-delay:.28s}
+.tale .ly{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--soft)}
+.tale .ly::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tale h4{margin:4px 0 6px;font:700 20px/1.3 'Cactus Classical Serif','Noto Serif TC',serif;-webkit-text-stroke:.02em currentColor}
+.tale p{margin:0;font-size:15.5px;line-height:1.8}
+.tale .who{display:block;text-align:right;margin-top:8px;font-size:13.5px;color:var(--soft)}
+.more{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--br);text-decoration:none}
+.more:hover{text-decoration:underline}
+.trail{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:visible}
+.stop:not(:last-child)::after{content:'';position:absolute;left:50%;bottom:-44px;height:40px;border-left:3px dotted var(--br);opacity:.7}
+.bonus{border-style:dashed}
+@media(max-width:860px){.walk .wrap{grid-template-columns:1fr}.side{position:static}.stop{width:94%}}
+</style>
+<section class="walk" id="stops"><div class="wrap">
+<aside class="side">
+<h2>散策路線</h2>
+<p class="sub">點地圖上的數字，直接跳到那一站。</p>
+<div class="mapcard" id="sideMap"></div>
+<p class="now" id="now" aria-live="polite"></p>
+</aside>
+<div class="list" id="list"></div>
+</div></section>
+
+<style>
+footer{padding:clamp(36px,5vw,64px) 0;text-align:center}
+footer h2{font-size:clamp(30px,4vw,42px)}
+footer p{color:var(--soft);margin:10px auto 22px;max-width:36em}
+footer .cta{justify-content:center}
+.note{font-size:13px;color:var(--soft);margin-top:26px}
+</style>
+<footer><div class="wrap">
+<h2>走完了嗎？</h2>
+<p>把今天拍到的天空、花和夕陽，留給下一個走過這裡的人。地圖上還有更多大家的故事等你點開。</p>
+<div class="cta">
+<a class="btn main" href="https://www.google.com/maps/d/viewer?mid=1cRdVX-dftTp0os8chvLzRTo2fSpeROc" target="_blank" rel="noopener">打開記憶地圖 ↗</a>
+<a class="btn" href="https://open.spotify.com/playlist/3iVIIncFzw7tGz8DT2R9O7" target="_blank" rel="noopener">聽完整歌單 ♫</a>
+<a class="btn" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">回到起點 ↑</a>
+</div>
+<p class="note" id="modeNote">立德計畫・校園記憶感官地圖</p>
+</div></footer>
+
+<script>
+{
+const MAP='data:image/webp;base64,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';
+const GMAP='https://www.google.com/maps/d/viewer?mid=1cRdVX-dftTp0os8chvLzRTo2fSpeROc';
+// yt: YouTube video id, t: where the music starts (seconds)
+const S=[
+ {n:1,name:'台積館',song:'I Do',by:'D.O.',yt:'5vmJ_wq2NeA',t:0,task:'坐在台積館下的公車站，抬頭數數看今天有幾顆星。白天的話，就數雲。',p:[106,421]},
+ {n:2,name:'人社院',song:'Simple Joys',by:'D.O.',yt:'otz17eyKFpw',t:0,task:'慢慢走一趟人社坡，找一朵你覺得最好看的花，拍下來。',p:[135,296]},
+ {n:3,name:'宿舍區・鴻齋・實齋',song:'Super Shy',by:'NewJeans',yt:'ArmDp-zijuc',t:0,task:'傳訊息給一位室友或老朋友，問他今晚要不要一起吃宵夜。',p:[309,244]},
+ {n:4,name:'水木・溜冰場',song:'Palette (feat. G-DRAGON)',by:'IU',yt:'d9IxdwEFk1c',t:0,task:'在水木找個靠牆的位子坐下，看溜冰場上的人練習五分鐘。',p:[318,191]},
+ {n:5,name:'成功湖',song:'You (=I)',by:'BOL4',yt:'B6mI1mVMAB4',t:0,task:'沿著湖邊慢慢走半圈，找一張長椅坐下，等等看夕陽。',p:[349,124]},
+ {n:6,name:'烤肉區',song:'WE LIKE 2 PARTY',by:'BIGBANG',yt:'oFmfi1vM7co',t:0,task:'想一個你最想一起來烤肉的人，把這裡的照片傳給他。',p:[365,98]},
+ {n:7,name:'大草坪・化學館',song:'GO!',by:'CORTIS',yt:'WXS-o57VJ5w',t:8,task:'在大草坪坐下或躺下，放下手機，看三分鐘天空。',p:[378,40]},
+ {n:8,name:'旺宏館・諮商中心',song:'Small girl (feat. D.O.)',by:'Lee Young Ji',yt:'11iZcYbq_is',t:24,task:'去圖書館發呆區找個窗邊位子，什麼都不做，坐五分鐘。',p:[325,39]},
+ {n:9,name:'綜二館',song:'Sunset Glow',by:'BIGBANG',yt:'UJn-F2kPCaQ',t:0,task:'站在綜二館門口抬頭，拍下今天天空的顏色。',p:[289,94]},
+ {n:10,name:'司令台・排球場',song:'VERY NICE',by:'SEVENTEEN',yt:'J-wFp43XOrA',t:0,task:'站上司令台看看空操場，在心裡替這學期的自己喊一聲加油。',p:[184,118]}
+];
+const B={name:'番外・南大校區',song:'Peter Pan',by:'EXO',yt:'42vZ1vLaNfU',t:0,task:'有空繞去南大操場，找找畢展宣傳片的拍攝場景。最後用這首歌收尾。'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ytUrl=s=>s.yt?`https://www.youtube.com/watch?v=${s.yt}&t=${s.t}s`:`https://www.youtube.com/results?search_query=${encodeURIComponent(s.by+' '+s.song)}`;
+const PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const PAUSE='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const pts=S.map(s=>s.p);
+const seg=[0];for(let i=1;i<pts.length;i++)seg.push(seg[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+const TOT=seg[seg.length-1];
+
+function mapSVG(id,interactive){
+  const pl=pts.map(p=>p.join(',')).join(' ');
+  return `<svg viewBox="0 0 479 440" role="img" aria-label="散策路線圖，共十站">
+  <defs><mask id="m${id}"><polyline points="${pl}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="${TOT}" stroke-dasharray="${TOT}" stroke-dashoffset="${TOT}" class="reveal" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></mask></defs>
+  <image href="${MAP}" x="32" y="-12" width="416" height="440" preserveAspectRatio="none" opacity=".45"/>
+  <polyline points="${pl}" fill="none" stroke="#8B5E34" stroke-opacity=".22" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <polyline points="${pl}" fill="none" stroke="#8B5E34" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" mask="url(#m${id})"/>
+  ${S.map((s,i)=>`<g class="pin" data-i="${i}" transform="translate(${s.p[0]},${s.p[1]})" ${interactive?`tabindex="0" role="link" aria-label="第 ${s.n} 站 ${esc(s.name)}"`:''}><circle class="halo" r="16" fill="#8B5E34"/><circle class="c" r="15" fill="#8B5E34" stroke="#fff" stroke-width="3"/><text text-anchor="middle" dy="5" fill="#fff" font-size="14" font-weight="700" font-family="Noto Sans TC,sans-serif">${s.n}</text></g>`).join('')}
+  <g transform="translate(436,24)"><rect x="-26" y="-13" width="52" height="24" rx="12" fill="#fff"/><text text-anchor="middle" dy="5" fill="#8B5E34" font-size="12.5" font-weight="700" font-family="Noto Sans TC,sans-serif">↑ 北</text></g>
+  </svg>`;
+}
+const hero=document.getElementById('heroMap');
+hero.innerHTML=`<div class="mapcard" style="margin:0">${mapSVG('h',false)}</div>`;
+document.getElementById('sideMap').innerHTML=mapSVG('s',true);
+
+const T={"1": [{"layer": "和自己的溫柔約會", "title": "錯過的車，留住的風景", "by": "期待長假", "text": "大家或許都覺得，山上沒什麼人活動，實際上大錯特錯，某天我沒搭到下山的巴士，於是只好在台積館下面坐著等了半小時的公車，意外地，人來人往。"}, {"layer": "重生之我在清大社死", "title": "重生之我在台積看流星", "by": "Fiiii", "text": "和室友一起去看流星雨，出門前還看著沒有任何雲，想像一定可以看到滿天星斗。半夜3:00的時候我們兩個還拿著要用來躺的藍色塑膠袋，一起騎腳踏車從宿舍上去看星星，那天的風很大很冷，然後一到上面只看到了幾顆星星，隨著時間過去越來越晚，才想到教科書級別的巨大薔琵眼要來了。於是最後我們就厭世的離開台積草皮，回去好眠了。完全是起床重睡的旅程呢！"}], "2": [{"layer": "和自己的溫柔約會", "title": "春天又回到人社坡", "by": "承佑貝", "text": "人社院兩側杜鵑花盛開時節，花團錦簇的景致綿延至厚德路與文學館一帶，不僅為校園增添盎然春意，更重現人社院過往優雅靜謐的風貌，令人賞心悅目。\n\n杜鵑又上人社坡，\n舊日春光緩緩過。\n風裡仍藏當年味，\n一徑花開到厚德。"}, {"layer": "重生之我在清大社死", "title": "我在公車站被奶龍搭訕", "by": "Sky", "text": "不知道為什麼校園裡突然掀起奶龍（奶蛙？）風潮，身為校園老人的我對於追逐奶龍興趣缺缺。結果……有一天正在公車站低頭滑手機等校園公車，抬頭一看…..一個可愛的學妹搬運一個巨大肌肉奶龍立牌到公車站，還跟我聊天，問我放哪邊比較顯眼，好好笑…… 真的好青春好可愛ㄛ"}], "3": [{"layer": "兩個人的小宇宙", "title": "你帶來的深夜溫柔", "by": "丁丁", "text": "趕期中報告刺激又極限的夜晚，室友為我帶了一份溫暖的宵夜，有美味的魚及香噴噴的油飯。雖然趕報告很累，但是吃了宵夜心理暖暖的！特別有兩個人一起奮鬥期中的感覺！"}, {"layer": "e 人發瘋現場", "title": "晚安大小姐", "by": "Sky", "text": "學長姐要畢業了，所以跟朋友一起集思廣益想有什麼禮物可以送給他們留念，那時候不知道為什麼突然想跳舞，決定跳正當紅的晚安大小姐給學長姐當作禮物，用鴻齋交誼廳裡面的電視播放影片，一個人跳舞兩個人喊應援，就這樣把影片拍出來了。後來學長姐表示非常喜歡這個禮物 讚 開心"}], "4": [{"layer": "和自己的溫柔約會", "title": "老位子上的溫柔黃昏", "by": "Maguro", "text": "傍晚，拖著疲累的身軀，放下所有重擔。選了熟悉的水木靠牆座位點了一如既往的餐點，看著在溜冰場練習的同學們，昨天是溜冰、今天是團康，就著晚餐與練習身影，重複的日子裡最好的完結篇。"}, {"layer": "重生之我在清大社死", "title": "一隻蟲，滅了整支舞團", "by": "zzz", "text": "練舞練到一半有蟲飛過來，結果全團沒有一個人敢抓開始亂跑亂走位，錄了整整五分鐘大亂鬥"}], "5": [{"layer": "和自己的溫柔約會", "title": "夕陽替我按下暫停", "by": "達達", "text": "有時候課業和生活的事情太多，總覺得自己一直在趕路。某天傍晚經過成功湖，夕陽灑在湖面上，微風吹動樹葉，耳邊只剩下鳥叫聲。原本腦袋裡塞滿了待辦事項，卻在那幾分鐘突然安靜下來。才發現大學生活不只有不斷往前，也需要偶爾停下來，好好感受當下。"}, {"layer": "重生之我在清大社死", "title": "這一世，我不會再打錯屁股", "by": "57", "text": "某天我經過成功湖時看到前面有一個很眼熟的女生，我當下以為她是我朋友，於是全力衝刺跑到他後面，用力的打了他的屁股跟他說：「你要去哪裡？」，結果我側身看他的臉時，發現他根本不是我朋友，那個女生一臉驚恐的看著我，我當下覺得太尷尬了，說了對不起就跑走了。"}], "6": [{"layer": "e 人發瘋現場", "title": "免費的最香", "by": "+7", "text": "我大學生活中的第一次系烤！在這裡跟很多認識的同學一起大吃大喝，而且還是免費的，一起圍著烤爐的感覺很溫暖，我想一直記住這個畫面跟感覺。"}], "7": [{"layer": "e 人發瘋現場", "title": "化學館 GO 到半夜", "by": "Sky", "text": "化學館還沒整修前的故事，感恩學姐一起在化學館跳cortis 的go，但學姐很厲害很會跳，我完全是隨便亂揮揮，但沒關係我們很開心，跳到晚上12點還捨不得回家，真是莫名其妙"}, {"layer": "兩個人的小宇宙", "title": "整片天空只剩你我", "by": "aqua", "text": "我和男友喜歡一起躺在大草坪，在這段時間中，我們得以放下手機，擱置手邊待處理的一切，就只是靜靜的一起躺著，看著天空、感受風、感受彼此的陪伴。在這時，只需要專注在當下，專注在我和你。希望未來也能像這樣，和你一起感受一切。"}], "8": [{"layer": "和自己的溫柔約會", "title": "在窗邊遇見自己", "by": "+7", "text": "圖書館發呆區讓我有一個屬於我自己的空間與時間，在這裡我可以暫時放下我的作業、報告、人際關係，我可以將注意力放在身上，看著窗外的風景，聽著輕音樂，感受自己身體的呼吸、肩膀的緊繃、還有逐漸放慢的心跳。謝謝這個空間，在這個需要每天奔跑的世界裡，有一個角落可以讓我好好感受身邊的事物，還有聽見自己內心的聲音。"}, {"layer": "和自己的溫柔約會", "title": "哭過的雨後會放晴", "by": "Sky", "text": "很低潮所以去預約了學校的諮商，跟諮商師談了很多憂慮跟人生陰影，諮商師也提供一些想法，出來整個人哭得跟豬頭一樣，但經過幾次的心理諮商厚慢慢調整心態，現在覺得我比以前更好了"}], "9": [{"layer": "和自己的溫柔約會", "title": "風雨後的粉紅晚霞", "by": "Lisa", "text": "薔琵颱風來襲的第二天傍晚，風雨漸歇，我與粵語課相識的朋友相約到清夜覓食。在綜二館前收傘時，我們哼唱著陳百強的《今宵多珍重》，抬頭竟遇見滿天粉紅，彷彿風雨過後的殘紅亂舞。儘管褲腳狼狽，心中卻滿是幸福。正如歌詞中的意境：「放下愁緒，今宵請你多珍重。」"}], "10": [{"layer": "e 人發瘋現場", "title": "凌晨三點的情緒價值", "by": "Sloth", "text": "每週在司令台練舞，是大一最充實又快樂的時光。忘不了寒風凜冽的夜晚，學姐送來的溫暖雞蛋糕；忘不了練舞到凌晨三點，帶著滿身疲憊與滿足，和大家一起到小吃部覓食的日子。那些因熱愛而閃閃發光的夜晚，成了青春裡最珍貴的回憶。"}, {"layer": "e 人發瘋現場", "title": "新生盃給到夯", "by": "+7", "text": "那是大一時的新生盃，還記得那時候一直在大聲的幫同學加油，贏球的時候一起歡呼，輸球的時候一起難過，很喜歡這種大家朝著同一個目標的感覺，是一段金色記憶球"}], "B": [{"layer": "e 人發瘋現場", "title": "畢展 RAW 起來", "by": "丁丁", "text": "近期正在籌備藝術學院學士班27級的畢展宣傳片！和同學一起在南大進行了宣傳片的拍攝，還製作了可愛的小道具「3D列印相機」，作為展覽主題「RAW」的對照。拍攝的過程很自在放鬆、很開心~ 很期待最後的成品！也歡迎大家2027來看我們的畢業展覽！！"}]};
+const LC={'重生之我在清大社死':'#3F51B5','e 人發瘋現場':'#0F9D58','兩個人的小宇宙':'#F4B400','和自己的溫柔約會':'#F57C00'};
+function tales(k){
+  const a=T[k]||[];if(!a.length)return '';
+  return `<button class="open-t" type="button" aria-expanded="false">讀這裡的故事（${a.length}）<i>▾</i></button>
+  <div class="tales"><div>${a.map(t=>`<div class="tale" style="--c:${LC[t.layer]||'#8B5E34'}"><span class="ly">${esc(t.layer)}</span><h4>${esc(t.title)}</h4><p>${esc(t.text).replace(/\n/g,'<br>')}</p><span class="who">— ${esc(t.by)}</span></div>`).join('')}
+  <a class="more" href="${GMAP}" target="_blank" rel="noopener">在記憶地圖看更多故事 ↗</a></div></div>`;
+}
+function card(s,i){
+  const bonus=i<0;
+  return `<article class="stop rv${bonus?' bonus':''}" id="${bonus?'bonus':'stop-'+s.n}" data-i="${i}">
+  ${bonus?'<div class="num" style="font-size:20px">✦</div>':`<div class="num">${s.n}</div>`}
+  <h3>${esc(s.name)}</h3>
+  <div class="song"><a class="play" href="${ytUrl(s)}" target="_blank" rel="noopener" aria-label="播放 ${esc(s.song)}">${PLAY}<svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg></a>
+  <div class="t"><b>${esc(s.song)}</b><small>${esc(s.by)}${s.yt?'':' ・ 到 YouTube 聽'}</small></div></div>
+  <div class="yt"></div>
+  <p class="task"><em>小任務</em>${esc(s.task)}</p>
+  ${tales(bonus?'B':String(s.n))}
+  </article>`;
+}
+const list=document.getElementById('list');
+list.innerHTML=S.map(card).join('')+card(B,-1);
+list.addEventListener('click',e=>{const b=e.target.closest('.open-t');if(!b)return;
+  const p=b.nextElementSibling,o=!p.classList.contains('open');p.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
+  b.firstChild.textContent=o?'收起故事 ':`讀這裡的故事（${p.querySelectorAll('.tale').length}）`;});
+
+/* reveal on scroll */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+/* active stop: highlight pin, grow the trail */
+const now=document.getElementById('now');
+function setActive(i){
+  document.querySelectorAll('.stop').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
+  document.querySelectorAll('#sideMap .pin').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
+  const len=i<0?TOT:seg[i];
+  document.querySelector('#sideMap .reveal').style.strokeDashoffset=TOT-len;
+  now.textContent=i<0?'番外・南大校區 ✦':`第 ${S[i].n} 站・${S[i].name}`;
+}
+const ao=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.stop').forEach(c=>ao.observe(c));
+const ho=new IntersectionObserver(es=>{if(es[0].isIntersecting){document.querySelector('#heroMap .reveal').style.strokeDashoffset=0;ho.disconnect()}},{threshold:.4});
+ho.observe(hero);
+const jump=i=>document.getElementById('stop-'+S[i].n).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+document.querySelectorAll('#sideMap .pin').forEach(p=>{
+  p.addEventListener('click',()=>jump(+p.dataset.i));
+  p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump(+p.dataset.i)}});
+});
+
+/* in-page player — only where the YouTube player may load (your own site);
+   otherwise the play buttons stay links that open YouTube */
+let cur=null;
+function stop(){
+  if(!cur)return;
+  const {box,btn,player,raf}=cur;cancelAnimationFrame(raf);
+  try{player.destroy()}catch(e){}
+  box.style.height='0px';box.classList.remove('open');box.innerHTML='';
+  btn.innerHTML=PLAY+'<svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg>';
+  cur=null;
+}
+function start(s,art){
+  const box=art.querySelector('.yt'),btn=art.querySelector('.play');
+  if(cur&&cur.btn===btn){stop();return}
+  stop();
+  box.classList.add('open');box.style.height=(box.clientWidth*9/16)+'px';
+  const host=document.createElement('div');box.appendChild(host);
+  btn.innerHTML=PAUSE+'<svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg>';
+  const ring=btn.querySelector('.ring circle');
+  const player=new YT.Player(host,{videoId:s.yt,playerVars:{start:s.t,autoplay:1,playsinline:1,rel:0,modestbranding:1},
+    events:{onStateChange:e=>{if(e.data===0)stop()}}});
+  cur={box,btn,player,raf:0};
+  const tick=()=>{if(!cur||cur.player!==player)return;
+    let f=0;try{const d=player.getDuration()-s.t;f=d>0?Math.min(1,Math.max(0,(player.getCurrentTime()-s.t)/d)):0}catch(e){}
+    ring.style.strokeDashoffset=151*(1-f);cur.raf=requestAnimationFrame(tick)};
+  tick();
+}
+function upgrade(){
+  document.getElementById('modeNote').textContent='立德計畫・校園記憶感官地圖・按下播放就能在頁面裡聽歌';
+  document.querySelectorAll('.stop').forEach(art=>{
+    const i=+art.dataset.i,s=i<0?B:S[i];if(!s.yt)return;
+    art.querySelector('.play').addEventListener('click',e=>{e.preventDefault();start(s,art)});
+  });
+}
+window.onYouTubeIframeAPIReady=upgrade;
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
+tag.onerror=()=>{};document.head.appendChild(tag);
+addEventListener('resize',()=>{if(cur)cur.box.style.height=(cur.box.clientWidth*9/16)+'px'});
+}
+</script>
+</body>
+</html>
